@@ -5,6 +5,7 @@ import morgan from "morgan";
 import { serverConfig } from "./config/server.config";
 import apiRoutes from './routes'
 import logger from "./utils/logger";
+import connectDb from "./config/db.config";
 
 const app:Express = express()
 
@@ -26,5 +27,6 @@ app.use('/api',apiRoutes)
 
 app.listen(serverConfig.PORT, async ()=>{
     logger.info(`✅ Server is running on port ${serverConfig.PORT}`)
+    await connectDb();
 })
 
